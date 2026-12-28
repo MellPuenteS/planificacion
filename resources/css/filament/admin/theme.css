@@ -1,0 +1,363 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* ============================================================
+   Sistema de diseño: tokens semánticos sobre las variables de
+   Filament. theme.css define el "chrome" del panel y los tokens;
+   custom-plan.css define los componentes de la aplicación.
+   ============================================================ */
+:root {
+    /* Superficies y texto */
+    --ap-bg: var(--gray-50);
+    --ap-surface: var(--color-white);
+    --ap-s2: var(--gray-100);
+    --ap-s3: var(--gray-200);
+    --ap-text: var(--gray-950);
+    --ap-muted: var(--gray-500);
+    --ap-dim: var(--gray-400);
+    --ap-border: var(--gray-200);
+    --ap-border-strong: var(--gray-300);
+
+    /* Marca CUPET */
+    --ap-brand: var(--primary-500);
+    --ap-brand-solid: var(--primary-600);
+    --ap-brand-solid-hover: var(--primary-700);
+    --ap-brand-soft: color-mix(in srgb, var(--primary-500) 10%, transparent);
+    --ap-brand-gradient: linear-gradient(135deg, var(--primary-700) 0%, var(--primary-600) 50%, var(--primary-500) 100%);
+    --ap-hero-gradient:
+        radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.2), transparent 44%),
+        radial-gradient(circle at 6% 118%, rgba(0, 39, 19, 0.38), transparent 54%),
+        linear-gradient(118deg, var(--primary-700) 0%, var(--primary-600) 52%, var(--primary-500) 100%);
+
+    /* Estados */
+    --ap-accent: var(--danger-600);
+    --ap-ok: var(--success-600);
+    --ap-okb: var(--success-50);
+    --ap-warn: var(--warning-600);
+    --ap-warnb: var(--warning-50);
+    --ap-bad: var(--danger-600);
+    --ap-badb: var(--danger-50);
+    --ap-info: var(--info-600);
+    --ap-infob: var(--info-50);
+    --ap-gray: var(--gray-600);
+    --ap-grayb: var(--gray-100);
+
+    /* Escala de radios: micro, controles, tarjetas y contenedores */
+    --ap-radius-xs: 6px;
+    --ap-radius-sm: 8px;
+    --ap-radius: 12px;
+    --ap-radius-lg: 16px;
+    --ap-radius-pill: 999px;
+
+    /* Sombras */
+    --ap-shadow-sm: 0 1px 2px rgba(10, 40, 25, .05);
+    --ap-shadow: 0 1px 2px rgba(10, 40, 25, .06), 0 8px 24px rgba(10, 40, 25, .06);
+}
+
+.dark {
+    --ap-bg: var(--gray-950);
+    --ap-surface: var(--gray-900);
+    --ap-s2: var(--gray-800);
+    --ap-s3: var(--gray-700);
+    --ap-text: var(--gray-100);
+    --ap-muted: var(--gray-400);
+    --ap-dim: var(--gray-500);
+    --ap-border: var(--gray-700);
+    --ap-border-strong: var(--gray-600);
+    --ap-brand: var(--primary-400);
+    --ap-brand-solid: var(--primary-500);
+    --ap-brand-solid-hover: var(--primary-600);
+    --ap-brand-soft: color-mix(in srgb, var(--primary-500) 18%, var(--gray-900));
+    --ap-brand-gradient: linear-gradient(135deg, var(--primary-700) 0%, var(--primary-600) 50%, var(--primary-500) 100%);
+    --ap-hero-gradient:
+        linear-gradient(135deg, color-mix(in srgb, var(--primary-600) 16%, var(--gray-900)) 0%, var(--gray-900) 65%);
+    --ap-accent: var(--danger-400);
+    --ap-ok: var(--success-400);
+    --ap-okb: color-mix(in srgb, var(--success-500) 18%, var(--gray-900));
+    --ap-warn: var(--warning-400);
+    --ap-warnb: color-mix(in srgb, var(--warning-500) 18%, var(--gray-900));
+    --ap-bad: var(--danger-400);
+    --ap-badb: color-mix(in srgb, var(--danger-500) 18%, var(--gray-900));
+    --ap-info: var(--info-400);
+    --ap-infob: color-mix(in srgb, var(--info-500) 18%, var(--gray-900));
+    --ap-gray: var(--gray-400);
+    --ap-grayb: var(--gray-800);
+    --ap-shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+    --ap-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .35);
+}
+
+/* === Estilos de los componentes de la aplicación === */
+@import './custom-plan.css';
+@import './excel-consulta.css';
+
+/* ============================================================
+   Navegación: barra superior con desplegables (Filament topNavigation).
+   El menú lateral solo se usa en móvil.
+   ============================================================ */
+.fi-topbar {
+    background: var(--ap-surface);
+    border-bottom: 1px solid var(--ap-border);
+    /* Barra compacta: sin sombra ni resplandor, solo el borde inferior */
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+    padding-inline: 1.25rem;
+}
+
+/* El menú arranca lejos de la marca para que no se lean como un bloque */
+.fi-topbar-nav-groups {
+    gap: 2px;
+    margin-inline-start: 2.5rem;
+    margin-inline-end: 1rem;
+}
+
+.fi-topbar-item-btn {
+    border-radius: var(--ap-radius-sm);
+    padding-block: 0.4rem;
+    padding-inline: 0.85rem;
+}
+
+.fi-topbar-item-btn:hover,
+.fi-topbar-item-btn:focus-visible {
+    background: var(--ap-s2);
+}
+
+/* Logo de la empresa + nombre del panel (barra superior) */
+.fi-logo {
+    gap: 0.95rem;
+    align-items: center;
+}
+
+.ap-brand-logo {
+    flex: none;
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Separador vertical fino: la marca y el nombre no se tocan */
+.ap-brand-divider {
+    flex: none;
+    width: 1px;
+    height: 1.75rem;
+    background: var(--ap-border-strong);
+}
+
+.ap-brand-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.2;
+    color: var(--ap-text);
+    white-space: nowrap;
+}
+
+/* Login: logo arriba y el nombre debajo, centrados */
+.fi-simple-header .fi-logo {
+    flex-direction: column;
+    gap: 0.85rem;
+    height: auto !important;
+    margin-bottom: 1.75rem;
+}
+
+.fi-simple-header .ap-brand-divider {
+    display: none;
+}
+
+.fi-simple-header .ap-brand-logo {
+    height: 4.5rem;
+    width: auto;
+}
+
+.fi-simple-header .ap-brand-name {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+}
+
+.fi-topbar-item.fi-active .fi-topbar-item-btn {
+    background: var(--ap-brand-soft);
+}
+
+.fi-topbar-item.fi-active .fi-topbar-item-label,
+.fi-topbar-item.fi-active > .fi-topbar-item-btn > .fi-icon {
+    color: var(--ap-brand);
+}
+
+/* Menú lateral (solo móvil) */
+.fi-sidebar {
+    background: var(--ap-surface);
+    border-right: 1px solid var(--ap-border);
+}
+
+.fi-sidebar-item {
+    margin-inline: 6px;
+}
+
+/* El botón/enlace real que pinta Filament */
+.fi-sidebar-item-btn {
+    border-radius: var(--ap-radius-sm);
+    transition: background .15s ease, color .15s ease;
+}
+
+.fi-sidebar-item:not(.fi-active) .fi-sidebar-item-btn:hover {
+    background: var(--ap-s2);
+    color: var(--ap-text);
+}
+
+/* Activo: sin resplandor, solo fondo suave y barra de marca */
+.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-btn,
+.fi-sidebar .fi-sidebar-item-active .fi-sidebar-item-btn {
+    background: var(--ap-brand-soft);
+    color: var(--ap-brand);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--ap-brand);
+}
+
+/* Icono y etiqueta dentro del activo */
+.fi-sidebar-item.fi-active .fi-sidebar-item-icon,
+.fi-sidebar-item.fi-active .fi-sidebar-item-label,
+.fi-sidebar-item-active .fi-sidebar-item-icon,
+.fi-sidebar-item-active .fi-sidebar-item-label {
+    color: var(--ap-brand);
+}
+
+/* Etiquetas de grupo */
+.fi-sidebar-group-label,
+.fi-sidebar-group-btn {
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ap-muted);
+    padding: 14px 10px 6px;
+}
+
+/* ============================================================
+   Botones, badges, secciones y topbar
+   ============================================================ */
+.fi-btn {
+    border-radius: var(--ap-radius-sm);
+    font-weight: 600;
+}
+
+.fi-btn-sm {
+    padding: 5px 10px;
+    font-size: 12.5px;
+}
+
+.fi-badge {
+    border-radius: var(--ap-radius-pill);
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.fi-section,
+.fi-ta-ctn {
+    border-radius: var(--ap-radius-lg);
+    box-shadow: var(--ap-shadow);
+}
+
+/* Mismo radio que los hijos redondeados de Filament (contenido, paginación).
+   No ponemos overflow: hidden aquí: recortaría los paneles flotantes de la
+   tabla (filtros, selector de columnas, acciones). */
+.fi-ta-ctn {
+    border-radius: var(--ap-radius);
+}
+
+/* En oscuro, Filament dibuja anillos blancos (ring-white/20) que se leen
+   como un halo de luz. Los cambiamos por el borde del tema. */
+.dark .fi-btn,
+.dark .fi-btn-group,
+.dark .fi-icon-btn,
+.dark .fi-input-wrp,
+.dark .fi-pagination,
+.dark .fi-dropdown-panel,
+.dark .fi-section,
+.dark .fi-ta-ctn,
+.dark .fi-callout,
+.dark .fi-empty-state,
+.dark .fi-tabs,
+.dark .fi-topbar,
+.dark .fi-sidebar {
+    --tw-ring-color: var(--ap-border);
+}
+
+/* Controles: fondo tintado propio en vez del blanco translúcido */
+.dark .fi-input-wrp,
+.dark .fi-checkbox-input,
+.dark .fi-radio-input {
+    background-color: var(--ap-s2);
+    box-shadow: none;
+}
+
+/* Botones rellenos: sin resplandor en oscuro */
+.dark .fi-btn.fi-color {
+    box-shadow: none;
+}
+
+/* ============================================================
+   Tablas: scroll horizontal y filas uniformes (sin cebra)
+   ============================================================ */
+.fi-ta-content-ctn {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.fi-ta-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.fi-ta-table th,
+.fi-ta-table td {
+    vertical-align: middle;
+}
+
+.fi-ta-table td.fi-ta-cell {
+    white-space: nowrap;
+}
+
+.fi-ta-table th:first-child,
+.fi-ta-table td:first-child {
+    white-space: nowrap;
+}
+
+.fi-ta-table .fi-ta-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.fi-ta-content-ctn::-webkit-scrollbar {
+    height: 8px;
+}
+
+.fi-ta-content-ctn::-webkit-scrollbar-thumb {
+    background: var(--ap-border-strong);
+    border-radius: var(--ap-radius-pill);
+}
+
+/* Quitar el rayado (cebra): Filament pinta el fondo en .fi-ta-row */
+.fi-ta-table tbody tr,
+.fi-ta-row,
+.fi-ta-row:nth-child(odd),
+.fi-ta-row:nth-child(even),
+.fi-ta-table tbody tr:nth-child(odd),
+.fi-ta-table tbody tr:nth-child(even) {
+    background-color: var(--ap-surface) !important;
+}
+
+.fi-ta-row > td,
+.fi-ta-row > .fi-ta-cell,
+.fi-ta-table tbody td {
+    background-color: transparent !important;
+}
+
+.fi-ta-row:hover,
+.fi-ta-table tbody tr:hover {
+    background-color: var(--ap-s2) !important;
+}
